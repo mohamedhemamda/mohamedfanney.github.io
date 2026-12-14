@@ -1,37 +1,77 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-13T21:36:54.819580Z",
+  "generated_at": "2026-12-14T14:05:43.383984Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-13T21:36:54.819580Z",
+      "checked": "2026-12-14T14:05:43.383984Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-13T21:36:54.819580Z",
+      "checked": "2026-12-14T14:05:43.383984Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-13T21:36:54.819580Z",
+      "checked": "2026-12-14T14:05:43.383984Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-13T21:36:54.819580Z",
+      "checked": "2026-12-14T14:05:43.383984Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Quadratic trailing-whitespace processing in WKT geo_point validation causes denial of service in Wazuh 5.x",
+      "description": "### Summary A quadratic-time algorithm in Wazuh 5.x engine's geo_point WKT validator allows an enrolled agent to trigger excessive CPU consumption by submitting a crafted geographic point value containing a lar",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-xw7v-7rgc-wc43",
+      "published": "2026-12-14T09:27:38Z",
+      "category": "security"
+    },
+    {
+      "title": "Quadratic-time string replacement in Wazuh 5.x engine map helper causes denial of service",
+      "description": "### Summary A quadratic-time algorithm in the Wazuh 5.x analysis engine's replace map helper can allow an authenticated agent to cause excessive CPU consumption during event processing. The vulnerable function,",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-x549-rqmv-xv7x",
+      "published": "2026-12-14T09:27:35Z",
+      "category": "security"
+    },
+    {
+      "title": "Quadratic-time JSON member insertion in Wazuh 5.x array-to-object map helpers causes denial of service",
+      "description": "### Summary Wazuh 5.x contains a quadratic-time algorithm in its array-to-object map helpers, array_obj_to_mapkv and array_extract_key_obj. Both helpers construct JSON objects by repeatedly inserting members th",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-p2m8-jm9g-qqvq",
+      "published": "2026-12-14T09:27:33Z",
+      "category": "security"
+    },
+    {
+      "title": "Quadratic-time escape removal in Wazuh 5.x HLP field parser causes denial of service",
+      "description": "### Summary A quadratic-time algorithm in Wazuh 5.x's HLP field parser allows an authenticated agent to cause excessive CPU consumption during event processing. The shared hlp::unescape() function repeatedly re",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-c52w-46mh-r7v2",
+      "published": "2026-12-14T09:27:30Z",
+      "category": "security"
+    },
+    {
+      "title": "Delegated run_as token inherits service-account self-password-reset exemption",
+      "description": "Private report for maintainer validation. Audited base commit: a61761ef0be2d735e42fc19881bd39ce8a3f6b9b (VERSION.json: 5.1.0 alpha0). Affected GA releases and novelty are not established. No third-party or prod",
+      "source": "Wazuh GitHub Advisories",
+      "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-vrr4-j5wc-x6xq",
+      "published": "2026-12-14T09:22:43Z",
+      "category": "security"
+    },
     {
       "title": "v5.0.0-rc3",
       "description": "[v5.0.0] Manager Added Issue Comment #37702 Added HTTPS communication between Wazuh agents and the manager: a new HTTPS transport, protocol, and control plane (connection, configuration, statistics, task dispat",
