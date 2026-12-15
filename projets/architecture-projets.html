@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Architecture & Maquettes SISR | Mohamed Hemamda</title>
+<meta name="description" content="Cartographie interactive et maquettes d'architecture des projets BTS SIO SISR : Proxmox VE, pfSense, VLAN, Active Directory, OpenLDAP, GLPI, Wazuh et Jonction Hybride BitLocker.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090b12;
+  --bg-soft:#0d111d;
+  --surface:#10141f;
+  --surface-2:#151b2b;
+  --line:#263044;
+  --line-bright:#384866;
+  --text:#f1f5fa;
+  --sub:#9fb0c7;
+  --blue:#38bdf8;
+  --violet:#a855f7;
+  --green:#34d399;
+  --amber:#fbbf24;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 420px at 12% -5%,rgba(56,189,248,.11),transparent 60%),
+    radial-gradient(760px 380px at 88% 4%,rgba(168,85,247,.11),transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+header,main,footer{max-width:1160px;margin:auto;padding:26px 24px}
+header{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-bottom:1px solid var(--line);
+}
+a{color:#7dd3fc}a:hover{color:#fff}
+.back{color:var(--sub);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:500}
+.sys-badge{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12px;letter-spacing:.08em;color:#cbd5e1;
+  background:rgba(16,20,31,.9);border:1px solid var(--line);
+  padding:5px 11px;border-radius:999px;
+}
+.sys-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-right:7px}
+
+.hero{padding:30px 0 32px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:end}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);
+  border-radius:999px;padding:4px 12px;color:#bae6fd;font-size:12px;font-weight:600;
+}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;letter-spacing:-.03em;margin:14px 0 12px}
+.grad{background:linear-gradient(95deg,#f8fafc 15%,#7dd3fc 60%,#c084fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--sub);font-size:16px;max-width:720px;margin:0}
+
+.kpi-box{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.kpi{
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+}
+.kpi strong{display:block;font-size:22px;line-height:1.2;color:#fff}
+.kpi span{font-size:12px;color:var(--sub)}
+
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:22px;margin:0;letter-spacing:-.015em}
+.sec-sub{color:var(--sub);font-size:14px;margin:4px 0 0}
+
+/* Topologie interactive */
+.arch-layout{display:grid;grid-template-columns:1.35fr .85fr;gap:16px;align-items:stretch}
+.diagram-wrap{
+  background:linear-gradient(180deg,#070a12,#0b101d);
+  border:1px solid var(--line);border-radius:18px;padding:18px;
+  position:relative;overflow:hidden;
+}
+.diagram-hint{font-size:12px;color:var(--sub);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.diagram-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.arch-node{
+  text-align:left;width:100%;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px;
+  color:var(--text);cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  position:relative;
+}
+.arch-node:hover{transform:translateY(-2px);border-color:var(--line-bright)}
+.arch-node.active{
+  border-color:var(--blue);
+  background:linear-gradient(180deg,rgba(56,189,248,.12),var(--surface));
+  box-shadow:0 0 0 1px rgba(56,189,248,.35),0 12px 28px rgba(2,6,23,.65);
+}
+.arch-node--wide{grid-column:1 / -1}
+.node-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.node-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+  padding:2px 8px;border-radius:6px;background:#070b14;border:1px solid var(--line);color:#93c5fd;
+}
+.node-dot{width:8px;height:8px;border-radius:50%}
+.arch-node h3{margin:0 0 4px;font-size:16px}
+.arch-node p{margin:0;font-size:13px;color:var(--sub)}
+
+.inspector{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+}
+.insp-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.inspector h3{margin:6px 0 8px;font-size:20px}
+.inspector p{margin:0 0 12px;color:var(--sub);font-size:14px}
+.spec-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.spec-list li{
+  background:#090d17;border:1px solid var(--line);border-radius:10px;padding:9px 12px;
+  font-size:13px;color:#dbeafe;display:flex;justify-content:space-between;gap:10px;
+}
+.spec-list li span:first-child{color:var(--sub)}
+.spec-list li strong{color:#fff;font-weight:600;text-align:right}
+
+/* Filtres & Catalogue */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  background:var(--surface);color:var(--sub);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .15s ease;
+}
+.filter-btn:hover{color:#fff;border-color:var(--line-bright)}
+.filter-btn.active{color:#fff;border-color:var(--blue);background:rgba(56,189,248,.16)}
+
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{
+  background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);border-radius:16px;padding:20px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+  transition:transform .16s ease,border-color .16s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--line-bright)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.status{
+  font-size:11px;padding:2px 8px;border-radius:999px;
+  background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;
+}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0 0 12px;font-size:13.5px;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+  padding:2px 8px;border-radius:6px;background:#080c15;border:1px solid var(--line);color:#cbd5e1;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid rgba(38,48,68,.7)}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:9px;border:1px solid var(--line);
+  background:#0a0e18;color:var(--text);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;
+}
+.btn:hover{border-color:var(--blue);color:#fff}
+.btn--primary{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.45);color:#bae6fd}
+
+/* Matrice récapitulative */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--blue);background:#0c101b;font-weight:600}
+td{color:var(--sub)}
+tr:last-child td{border-bottom:none}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#bae6fd;background:#070b14;padding:2px 6px;border-radius:5px}
+
+.foot{font-size:13px;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.hidden{display:none!important}
+
+@media(max-width:960px){
+  .hero,.arch-layout{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .cards,.diagram-grid{grid-template-columns:1fr}
+  header{padding:16px}
+}
+@media print{
+  :root{color-scheme:light;--bg:#fff;--surface:#f8fafc;--surface-2:#f8fafc;--line:#cbd5e1;--text:#0f172a;--sub:#334155;--blue:#0369a1}
+  body{background:#fff}
+  header,.filters,.btn-row,dialog{display:none!important}
+  .card,.arch-node,.inspector{break-inside:avoid}
+}
+</style>
+<link rel="stylesheet" href="../assets/document-popup.css">
+<script defer src="../assets/document-popup.js"></script>
+</head>
+<body>
+
+<header>
+  <a class="back" href="../#projects">← Revenir au portfolio</a>
+  <span class="sys-badge"><span class="sys-dot"></span>HEMAMDA.SYS · ARCHITECTURE E6</span>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <span class="pill">Cartographie & Maquettes · BTS SIO SISR</span>
+      <h1><span class="grad">Architecture globale</span> de nos projets & infrastructures</h1>
+      <p class="lead">Vue consolidée des environnements virtualisés, de la segmentation réseau, des annuaires d'identité, de la gestion de parc et de la sécurisation des postes déployés en laboratoire et en mission.</p>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi"><strong>6</strong><span>Projets & missions reliés</span></div>
+      <div class="kpi"><strong>Proxmox</strong><span>Hyperviseur & isolation</span></div>
+      <div class="kpi"><strong>pfSense</strong><span>Filtrage & routage inter-VLAN</span></div>
+      <div class="kpi"><strong>E4 / E6</strong><span>Fiches & preuves prêtes</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 : MAQUETTE INTERACTIVE -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2>1. Maquette logique interactive</h2>
+        <p class="sec-sub">Cliquez sur un bloc d'infrastructure pour inspecter son plan d'adressage, ses rôles et ses fiches associées.</p>
+      </div>
+      <button type="button" class="btn" onclick="window.print()">Exporter la vue en PDF</button>
+    </div>
+
+    <div class="arch-layout">
+      <div class="diagram-wrap">
+        <div class="diagram-hint">
+          <span>TOPOLOGIE LOGIQUE · LAB & PRODUCTION</span>
+          <span>5 zones actives</span>
+        </div>
+
+        <div class="diagram-grid">
+          <button type="button" class="arch-node arch-node--wide active" data-zone="edge">
+            <div class="node-top">
+              <span class="node-code">ZONE 01 · HYPERVISEUR & PÉRIMÈTRE</span>
+              <span class="node-dot" style="background:var(--violet)"></span>
+            </div>
+            <h3>Proxmox VE + Pare-feu pfSense</h3>
+            <p>Hôte de virtualisation centralisant les VM, passerelles dédiées (<code>vmbr*</code>), NAT sortant et étanchéité stricte entre projets E6.</p>
+          </button>
+
+          <button type="button" class="arch-node" data-zone="vlan">
+            <div class="node-top">
+              <span class="node-code">ZONE 02 · RÉSEAU & VLAN</span>
+              <span class="node-dot" style="background:var(--blue)"></span>
+            </div>
+            <h3>Segmentation VLAN</h3>
+            <p>Cloisonnement ComptaFinance & StratAdvise, contrôle des flux inter-VLAN et conformité réseau.</p>
+          </button>
+
+          <button type="button" class="arch-node" data-zone="core">
+            <div class="node-top">
+              <span class="node-code">ZONE 03 · INFRASTRUCTURE</span>
+              <span class="node-dot" style="background:var(--blue)"></span>
+            </div>
+            <h3>SRV-INFRA · madrid.local</h3>
+            <p>Debian 13 (<code>192.168.198.10</code>) : DHCP, DNS BIND9, OpenLDAP et partages Samba cloisonnés.</p>
+          </button>
+
+          <button type="button" class="arch-node" data-zone="hybrid">
+            <div class="node-top">
+              <span class="node-code">ZONE 04 · IDENTITÉS & POSTES</span>
+              <span class="node-dot" style="background:var(--amber)"></span>
+            </div>
+            <h3>AD, Jonction Hybride & BitLocker</h3>
+            <p>Gestion Active Directory, jonction hybride Entra ID et chiffrement des volumes postes.</p>
+          </button>
+
+          <button type="button" class="arch-node" data-zone="ops">
+            <div class="node-top">
+              <span class="node-code">ZONE 05 · ITSM & SUPERVISION</span>
+              <span class="node-dot" style="background:var(--green)"></span>
+            </div>
+            <h3>GLPI 11, Scripts Bash & PBS</h3>
+            <p>Gestion de parc sous Debian 12/13, sondes <code>cron</code>, veille Wazuh et sauvegardes automatisées.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panneau d'inspection dynamique -->
+      <aside class="inspector" id="zoneInspector" aria-live="polite">
+        <div>
+          <span class="insp-eyebrow" id="inspCode">ZONE 01 · HYPERVISEUR & PÉRIMÈTRE</span>
+          <h3 id="inspTitle">Proxmox VE + Pare-feu pfSense</h3>
+          <p id="inspDesc">Socle de virtualisation permettant d'héberger simultanément plusieurs infrastructures E6 sans collision d'adressage ni fuite de flux entre réseaux.</p>
+          <ul class="spec-list" id="inspSpecs">
+            <li><span>Passerelle SALLETP</span><strong>192.168.198.2 /24</strong></li>
+            <li><span>Isolation</span><strong>Règles pfSense bidirectionnelles</strong></li>
+            <li><span>Sauvegarde VM</span><strong>Proxmox Backup Server (PBS)</strong></li>
+            <li><span>Référentiel</span><strong>Projet 1 & Salle E6</strong></li>
+          </ul>
+        </div>
+        <div class="btn-row" id="inspLinks">
+          <a class="btn btn--primary" href="salle-formation-e6.html">Voir Salle de formation E6</a>
+          <a class="btn" href="mise-en-conformite-e6.html">Voir Mise en conformité</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECTION 2 : CATALOGUE DES MAQUETTES -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2>2. Réalisations techniques & maquettes associées</h2>
+        <p class="sec-sub">Accès direct aux fiches HTML détaillées et aux supports PDF (ouverture intégrée).</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer par domaine">
+        <button type="button" class="filter-btn active" data-filter="all">Tout afficher</button>
+        <button type="button" class="filter-btn" data-filter="reseau">Réseau & VLAN</button>
+        <button type="button" class="filter-btn" data-filter="systeme">Système & Annuaire</button>
+        <button type="button" class="filter-btn" data-filter="securite">Sécurité & Hybride</button>
+        <button type="button" class="filter-btn" data-filter="itsm">ITSM & Exploitation</button>
+      </div>
+    </div>
+
+    <div class="cards" id="projectCards">
+      <article class="card" data-cat="reseau systeme itsm">
+        <div>
+          <div class="card-meta">
+            <span class="label">Projet E6 · Infrastructure</span>
+            <span class="status">Migré Proxmox</span>
+          </div>
+          <h3>Salle de formation sous Debian 13</h3>
+          <p>Architecture complète <code>madrid.local</code> : DHCP, DNS BIND9, OpenLDAP, partages Samba par groupes, intranet GLPI, supervision Bash et sauvegarde <code>tar.gz</code> + PBS.</p>
+          <div class="chips">
+            <span class="chip">192.168.198.0/24</span>
+            <span class="chip">Debian 13</span>
+            <span class="chip">pfSense</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="salle-formation-e6.html">Ouvrir la fiche</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="reseau securite">
+        <div>
+          <div class="card-meta">
+            <span class="label">Projet E6 · Conformité</span>
+            <span class="status">Validé E6</span>
+          </div>
+          <h3>Mise en conformité infrastructure</h3>
+          <p>Refonte et sécurisation de l'architecture réseau d'entreprise, cloisonnement des zones sensibles et durcissement des accès.</p>
+          <div class="chips">
+            <span class="chip">Cloisonnement</span>
+            <span class="chip">Filtrage</span>
+            <span class="chip">SISR E6</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mise-en-conformite-e6.html">Ouvrir la fiche</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="securite systeme">
+        <div>
+          <div class="card-meta">
+            <span class="label">Mission · Identité & Poste</span>
+            <span class="status">Mission</span>
+          </div>
+          <h3>Jonction hybride & BitLocker</h3>
+          <p>Intégration hybride des postes de travail entre l'annuaire local et le cloud, couplée au chiffrement BitLocker et à la sauvegarde des clés de récupération.</p>
+          <div class="chips">
+            <span class="chip">Hybrid Join</span>
+            <span class="chip">BitLocker</span>
+            <span class="chip">Entra ID / AD</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="../missions/jonction-hybride-bitlocker.html">Ouvrir la mission</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="systeme securite">
+        <div>
+          <div class="card-meta">
+            <span class="label">Service d'annuaire</span>
+            <span class="status">HTML + PDF</span>
+          </div>
+          <h3>Active Directory & Stratégies</h3>
+          <p>Structuration des unités d'organisation (OU), gestion des groupes, droits d'accès et stratégies de groupe (GPO).</p>
+          <div class="chips">
+            <span class="chip">Windows Server</span>
+            <span class="chip">AD DS</span>
+            <span class="chip">GPO</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="active-directory.html">Fiche HTML</a>
+          <a class="btn" href="active-directory.pdf" data-document-title="Active Directory — Support PDF">Aperçu PDF</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="itsm systeme">
+        <div>
+          <div class="card-meta">
+            <span class="label">Gestion de parc</span>
+            <span class="status">GLPI 11</span>
+          </div>
+          <h3>Déploiement GLPI 11 sur Debian 12</h3>
+          <p>Mise en place de la stack LAMP, installation de GLPI 11, gestion des tickets d'incidents et suivi du patrimoine informatique.</p>
+          <div class="chips">
+            <span class="chip">Debian 12</span>
+            <span class="chip">Apache / MariaDB</span>
+            <span class="chip">ITSM</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="glpi-debian12.html">Ouvrir la fiche</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="reseau">
+        <div>
+          <div class="card-meta">
+            <span class="label">Segmentation VLAN</span>
+            <span class="status">HTML + PDF</span>
+          </div>
+          <h3>VLAN ComptaFinance & StratAdvise</h3>
+          <p>Conception des plans d'adressage par métiers, routage inter-VLAN et isolation des flux financiers et stratégiques.</p>
+          <div class="chips">
+            <span class="chip">802.1Q</span>
+            <span class="chip">Inter-VLAN</span>
+            <span class="chip">ACL</span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="vlan-comptafinance.html">ComptaFinance</a>
+          <a class="btn" href="vlan-stratadvise.html">StratAdvise</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : MATRICE D'ADRESSAGE -->
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2>3. Matrice synthétique des composants</h2>
+        <p class="sec-sub">Vue rapide des sous-réseaux, serveurs et protocoles clés pour l'entretien technique.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Périmètre / Projet</th>
+            <th>Réseau / Identifiant</th>
+            <th>Composants & Services</th>
+            <th>Sécurité & Exploitation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Salle formation E6</strong></td>
+            <td><code>192.168.198.0/24</code> · <code>madrid.local</code></td>
+            <td>SRV-INFRA (<code>.10</code>), CLIENT-01 (<code>.103</code>), DHCP, BIND9, OpenLDAP, Samba</td>
+            <td>Isolation pfSense (<code>.2</code>), cron 5 min, sauvegarde <code>tar.gz</code> & PBS</td>
+          </tr>
+          <tr>
+            <td><strong>VLAN Métiers</strong></td>
+            <td>ComptaFinance & StratAdvise</td>
+            <td>Commutation 802.1Q, passerelles dédiées, segmentation par service</td>
+            <td>Cloisonnement des flux sensibles et règles de filtrage</td>
+          </tr>
+          <tr>
+            <td><strong>Annuaire & Hybride</strong></td>
+            <td>AD DS / Entra ID</td>
+            <td>Domaines Windows, jonction hybride des postes, GPO</td>
+            <td>Chiffrement BitLocker & séparation des privilèges</td>
+          </tr>
+          <tr>
+            <td><strong>ITSM & Veille</strong></td>
+            <td>GLPI 11 & Wazuh</td>
+            <td>Debian 12/13, Apache2, PHP, MariaDB, collecte automatisée GitHub Actions</td>
+            <td>Suivi des incidents, inventaire et veille cybersécurité</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span><a href="../#projects">← Retour aux projets du portfolio</a> · MOHAMED HEMAMDA · BTS SIO SISR</span>
+  <span>Architecture consolidée E4 / E6</span>
+</footer>
+
+<dialog id="documentDialog" class="doc-modal" aria-labelledby="documentDialogTitle">
+  <div class="doc-modal__panel">
+    <div class="doc-modal__head">
+      <div class="doc-modal__heading">
+        <span class="doc-modal__eyebrow">HEMAMDA.SYS · DOCUMENT</span>
+        <h2 id="documentDialogTitle">Document</h2>
+      </div>
+      <button class="doc-modal__close" type="button" data-document-close aria-label="Fermer la fenêtre">✕</button>
+    </div>
+    <div class="doc-modal__actions">
+      <a class="doc-modal__action" href="#" data-document-open target="_blank" rel="noopener noreferrer">↗ Ouvrir dans un onglet</a>
+      <a class="doc-modal__action doc-modal__action--solid" href="#" data-document-download download>↓ Télécharger le PDF</a>
+    </div>
+    <div class="doc-modal__viewer"><iframe title="Aperçu du document" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="doc-modal__hint">Si l'aperçu ne s'affiche pas sur votre appareil, utilisez « Ouvrir dans un onglet ».</p>
+  </div>
+</dialog>
+
+<script>
+const ZONES = {
+  edge: {
+    code: 'ZONE 01 · HYPERVISEUR & PÉRIMÈTRE',
+    title: 'Proxmox VE + Pare-feu pfSense',
+    desc: "Socle de virtualisation permettant d'héberger simultanément plusieurs infrastructures E6 sans collision d'adressage ni fuite de flux entre réseaux.",
+    specs: [
+      ['Passerelle SALLETP', '192.168.198.2 /24'],
+      ['Isolation', 'Règles pfSense bidirectionnelles'],
+      ['Sauvegarde VM', 'Proxmox Backup Server (PBS)'],
+      ['Référentiel', 'Projet 1 & Salle E6']
+    ],
+    links: [
+      { label: 'Voir Salle de formation E6', href: 'salle-formation-e6.html', primary: true },
+      { label: 'Voir Mise en conformité', href: 'mise-en-conformite-e6.html', primary: false }
+    ]
+  },
+  vlan: {
+    code: 'ZONE 02 · RÉSEAU & VLAN',
+    title: 'Segmentation VLAN Métiers',
+    desc: 'Découpage logique du réseau local afin de séparer les flux financiers, stratégiques et administratifs tout en contrôlant le routage inter-VLAN.',
+    specs: [
+      ['Périmètre 1', 'VLAN ComptaFinance'],
+      ['Périmètre 2', 'VLAN StratAdvise'],
+      ['Norme', 'Trunking IEEE 802.1Q'],
+      ['Sécurité', 'Filtrage inter-VLAN & conformité']
+    ],
+    links: [
+      { label: 'VLAN ComptaFinance', href: 'vlan-comptafinance.html', primary: true },
+      { label: 'VLAN StratAdvise', href: 'vlan-stratadvise.html', primary: false }
+    ]
+  },
+  core: {
+    code: 'ZONE 03 · INFRASTRUCTURE',
+    title: 'SRV-INFRA · Domaine madrid.local',
+    desc: 'Serveur Linux Debian 13 assurant l’attribution dynamique des adresses, la résolution de noms interne/externe, l’annuaire LDAP et les partages par groupes.',
+    specs: [
+      ['Serveur', 'SRV-INFRA · 192.168.198.10'],
+      ['Plage DHCP', '192.168.198.100 – 150'],
+      ['DNS & Annuaire', 'BIND9 + OpenLDAP (dc=madrid,dc=local)'],
+      ['Partages Samba', 'EspaceEleves / EspaceProfs']
+    ],
+    links: [
+      { label: 'Ouvrir la fiche technique', href: 'salle-formation-e6.html', primary: true }
+    ]
+  },
+  hybrid: {
+    code: 'ZONE 04 · IDENTITÉS & POSTES',
+    title: 'Active Directory, Hybride & BitLocker',
+    desc: 'Administration centralisée des identités Windows et extension hybride des postes avec chiffrement matériel/logiciel des disques.',
+    specs: [
+      ['Annuaire local', 'Active Directory & GPO'],
+      ['Identité Cloud', 'Jonction hybride (Hybrid Join)'],
+      ['Protection données', 'Chiffrement BitLocker'],
+      ['Périmètre', 'Postes clients & sécurité']
+    ],
+    links: [
+      { label: 'Mission Hybride & BitLocker', href: '../missions/jonction-hybride-bitlocker.html', primary: true },
+      { label: 'Fiche Active Directory', href: 'active-directory.html', primary: false }
+    ]
+  },
+  ops: {
+    code: 'ZONE 05 · ITSM & SUPERVISION',
+    title: 'GLPI 11, Supervision Bash & PBS',
+    desc: 'Exploitation quotidienne des infrastructures : gestion des incidents et du parc sous GLPI, contrôle périodique des démons et sauvegardes automatisées.',
+    specs: [
+      ['ITSM', 'GLPI 11 (Apache, PHP, MariaDB)'],
+      ['Supervision', 'check_services.sh / monitoring.sh (5 min)'],
+      ['Sauvegarde locale', 'sauvegarde_auto.sh (rétention 7 j)'],
+      ['Veille', 'Collecte automatisée Wazuh']
+    ],
+    links: [
+      { label: 'Fiche GLPI 11 Debian 12', href: 'glpi-debian12.html', primary: true },
+      { label: 'Voir recette Proxmox', href: 'salle-formation-e6.html', primary: false }
+    ]
+  }
+};
+
+document.querySelectorAll('.arch-node').forEach(node => {
+  node.addEventListener('click', () => {
+    document.querySelectorAll('.arch-node').forEach(n => n.classList.remove('active'));
+    node.classList.add('active');
+    const data = ZONES[node.dataset.zone];
+    if (!data) return;
+    document.getElementById('inspCode').textContent = data.code;
+    document.getElementById('inspTitle').textContent = data.title;
+    document.getElementById('inspDesc').textContent = data.desc;
+    document.getElementById('inspSpecs').innerHTML = data.specs
+      .map(([k, v]) => `<li><span>${k}</span><strong>${v}</strong></li>`).join('');
+    document.getElementById('inspLinks').innerHTML = data.links
+      .map(l => `<a class="btn ${l.primary ? 'btn--primary' : ''}" href="${l.href}">${l.label}</a>`).join('');
+  });
+});
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('#projectCards .card').forEach(card => {
+      const cats = (card.dataset.cat || '').split(/\s+/);
+      card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+    });
+  });
+});
+</script>
+</body>
+</html>
