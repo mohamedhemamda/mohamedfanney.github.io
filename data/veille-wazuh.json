@@ -1,37 +1,45 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-14T14:05:43.383984Z",
+  "generated_at": "2026-12-15T13:56:23.042640Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-14T14:05:43.383984Z",
+      "checked": "2026-12-15T13:56:23.042640Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-14T14:05:43.383984Z",
+      "checked": "2026-12-15T13:56:23.042640Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-14T14:05:43.383984Z",
+      "checked": "2026-12-15T13:56:23.042640Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-14T14:05:43.383984Z",
+      "checked": "2026-12-15T13:56:23.042640Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "v5.0.0",
+      "description": "[v5.0.0] Manager Added Issue Comment #37702 Added HTTPS communication between Wazuh agents and the manager: a new HTTPS transport, protocol, and control plane (connection, configuration, statistics, task dispat",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0",
+      "published": "2026-12-15T12:52:24Z",
+      "category": "version"
+    },
     {
       "title": "Quadratic trailing-whitespace processing in WKT geo_point validation causes denial of service in Wazuh 5.x",
       "description": "### Summary A quadratic-time algorithm in Wazuh 5.x engine's geo_point WKT validator allows an enrolled agent to trigger excessive CPU consumption by submitting a crafted geographic point value containing a lar",
@@ -767,6 +775,14 @@
       "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-95w2-gpvr-q4jh",
       "published": "2026-07-16T09:28:27Z",
       "category": "security"
+    },
+    {
+      "title": "Wazuh v4.14.6",
+      "description": "Manager Removed Removed unused SSL/TLS transport option from cluster. ( #35648 ) Fixed Improved message decompression handling in remoted. ( #35773 ) Improved agent name validation to reject names starting with",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v4.14.6",
+      "published": "2026-07-03T08:50:24Z",
+      "category": "version"
     },
     {
       "title": "Wazuh v5.0.0 Beta 3",
