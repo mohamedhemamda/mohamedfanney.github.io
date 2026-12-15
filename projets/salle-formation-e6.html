@@ -21,7 +21,11 @@ pre{overflow-x:auto;padding:17px;border-radius:10px;background:#060912;color:#c6
 .alert{border-left:3px solid #fbbf24;padding:15px 20px;background:rgba(251,191,36,.06);color:#f9e5b1}
 .good{border-left:3px solid #38bdf8;padding:15px 20px;background:rgba(56,189,248,.05)}
 .foot{font-size:13px;color:var(--sub)}
-@media(max-width:700px){.cols{grid-template-columns:1fr}th,td{padding:8px;font-size:12px}header{padding:15px}}
+.topo-box{margin:20px 0;background:#060912;border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto}
+.topo-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.topo-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;font-size:12.5px}
+.topo-legend div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--sub)}
+@media(max-width:700px){.cols,.topo-legend{grid-template-columns:1fr}th,td{padding:8px;font-size:12px}header{padding:15px}}
 @media print{:root{color-scheme:light;--bg:white;--surface:#f6f7fa;--line:#cbd5e1;--text:#111827;--sub:#374151;--blue:#075985;--violet:#6d28d9}header,button,dialog{display:none!important}.card,tr{break-inside:avoid}.alert{color:#854d0e}.pill{color:#075985;background:#edf4fa}a{color:#075985}pre{background:#f1f5f9;color:#111827}}
 </style>
 <link rel="stylesheet" href="../assets/document-popup.css"><script defer src="../assets/document-popup.js"></script>
@@ -81,7 +85,74 @@ pre{overflow-x:auto;padding:17px;border-radius:10px;background:#060912;color:#c6
 <section><h2>6. Migration vers Proxmox et isolation réseau</h2>
 <p>Objectif : centraliser les deux réalisations E6 sur le même hôte Proxmox sans mélanger les réseaux. Les deux VM ont été exportées depuis VMware et importées avec <code>qm importovf</code>. Le plan d’adressage interne a été conservé ; la passerelle NAT VMware a été remplacée par une interface dédiée de pfSense.</p>
 <div class="cols"><div class="card"><span class="label">VM 200 · Serveur</span><h3>SRV-INFRA</h3><p>Debian 13 · 1 vCPU · 1 Gio RAM · disque virtuel 10 Gio · adresse fixe 192.168.198.10.</p></div><div class="card"><span class="label">VM 201 · Client</span><h3>CLIENT-01</h3><p>Debian 13 · 1 vCPU · 512 Mio RAM · disque virtuel 5 Gio · bail DHCP observé : 192.168.198.103.</p></div></div>
-<div class="good" style="margin:18px 0"><strong>Schéma logique actuel</strong><p style="text-align:center">Internet → pfSense → interface SALLETP / vmbr2 (192.168.198.0/24)<br>↙ SRV-INFRA (DHCP/DNS/LDAP/Samba/Web) &nbsp; · &nbsp; CLIENT-01 ↘</p><p>Passerelle interne : 192.168.198.2. Le réseau SALLETP est isolé des VLAN du <a href="mise-en-conformite-e6.html">projet 1</a>.</p></div>
+
+<div class="topo-box">
+  <div class="topo-head">
+    <span class="label">Maquette d'architecture · Topologie Proxmox VE & pfSense (SALLETP)</span>
+    <span style="font-size:12px;color:var(--sub)">Réseau isolé : 192.168.198.0/24 · Domaine : madrid.local</span>
+  </div>
+  <svg viewBox="0 0 920 390" width="100%" style="min-width:680px;display:block;font-family:Inter,system-ui,sans-serif" role="img" aria-label="Schéma d'architecture réseau Proxmox pfSense SRV-INFRA et CLIENT-01">
+    <defs>
+      <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+      </marker>
+      <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+      </marker>
+      <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+      </marker>
+    </defs>
+    <rect x="215" y="16" width="685" height="356" rx="16" fill="#0c101b" stroke="#293243" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="235" y="42" fill="#9fb0c7" font-size="12" font-weight="700" letter-spacing="1">HÔTE VIRTUALISATION · PROXMOX VE + PBS (SAUVEGARDES VM)</text>
+    <rect x="20" y="95" width="150" height="82" rx="12" fill="#10141f" stroke="#36516a" stroke-width="1.5"/>
+    <text x="95" y="128" text-anchor="middle" fill="#f1f5fa" font-size="14" font-weight="700">Internet / WAN</text>
+    <text x="95" y="148" text-anchor="middle" fill="#9fb0c7" font-size="11">Mises à jour APT</text>
+    <text x="95" y="163" text-anchor="middle" fill="#9fb0c7" font-size="11">Forwarder DNS / HTTPS</text>
+    <rect x="20" y="245" width="150" height="86" rx="12" fill="#10141f" stroke="#7f1d1d" stroke-width="1.5"/>
+    <text x="95" y="275" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">VLANs Projet 1</text>
+    <text x="95" y="294" text-anchor="middle" fill="#9fb0c7" font-size="11">Mise en conformité E6</text>
+    <text x="95" y="311" text-anchor="middle" fill="#f87171" font-size="11" font-weight="600">Flux bloqués (2 sens)</text>
+    <rect x="240" y="135" width="185" height="145" rx="14" fill="#141928" stroke="#a855f7" stroke-width="2"/>
+    <text x="332" y="162" text-anchor="middle" fill="#d8b4fe" font-size="11" font-weight="700">PARE-FEU & ROUTAGE</text>
+    <text x="332" y="183" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">pfSense</text>
+    <text x="332" y="205" text-anchor="middle" fill="#cbd5e1" font-size="12">Interface SALLETP</text>
+    <rect x="262" y="216" width="140" height="24" rx="6" fill="#090d16" stroke="#334155"/>
+    <text x="332" y="232" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="600">GW : 192.168.198.2</text>
+    <text x="332" y="262" text-anchor="middle" fill="#9fb0c7" font-size="11">Filtrage DNS / HTTP / HTTPS</text>
+    <rect x="470" y="120" width="90" height="175" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="515" y="188" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">vmbr2</text>
+    <text x="515" y="206" text-anchor="middle" fill="#9fb0c7" font-size="11">Switch virtuel</text>
+    <text x="515" y="222" text-anchor="middle" fill="#9fb0c7" font-size="11">192.168.198</text>
+    <text x="515" y="236" text-anchor="middle" fill="#9fb0c7" font-size="11">.0/24</text>
+    <rect x="615" y="65" width="260" height="135" rx="14" fill="#10141f" stroke="#38bdf8" stroke-width="2"/>
+    <text x="633" y="88" fill="#38bdf8" font-size="11" font-weight="700">VM 200 · DEBIAN 13 (ens18)</text>
+    <text x="633" y="109" fill="#ffffff" font-size="16" font-weight="700">SRV-INFRA.madrid.local</text>
+    <text x="633" y="129" fill="#bae6fd" font-size="12" font-weight="600">IP fixe : 192.168.198.10 /24</text>
+    <text x="633" y="149" fill="#9fb0c7" font-size="11.5">• DHCP (.100–.150) & DNS BIND9</text>
+    <text x="633" y="166" fill="#9fb0c7" font-size="11.5">• OpenLDAP & Samba (Eleves / Profs)</text>
+    <text x="633" y="183" fill="#9fb0c7" font-size="11.5">• Apache / GLPI · Cron 5m · Backup tar.gz</text>
+    <rect x="615" y="220" width="260" height="125" rx="14" fill="#10141f" stroke="#34d399" stroke-width="2"/>
+    <text x="633" y="243" fill="#34d399" font-size="11" font-weight="700">VM 201 · DEBIAN 13 (ens18)</text>
+    <text x="633" y="264" fill="#ffffff" font-size="16" font-weight="700">CLIENT-01</text>
+    <text x="633" y="284" fill="#a7f3d0" font-size="12" font-weight="600">Bail DHCP : 192.168.198.103 /24</text>
+    <text x="633" y="304" fill="#9fb0c7" font-size="11.5">• Tests résolution DNS & accès Intranet/GLPI</text>
+    <text x="633" y="321" fill="#9fb0c7" font-size="11.5">• Validation montage Samba & droits groupes</text>
+    <line x1="170" y1="145" x2="236" y2="175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+    <text x="196" y="142" text-anchor="middle" fill="#7dd3fc" font-size="10">NAT</text>
+    <line x1="170" y1="285" x2="236" y2="245" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowRed)" marker-start="url(#arrowRed)"/>
+    <text x="196" y="283" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">DROP</text>
+    <line x1="425" y1="207" x2="466" y2="207" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+    <line x1="560" y1="165" x2="611" y2="138" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)" marker-start="url(#arrowBlue)"/>
+    <line x1="560" y1="250" x2="611" y2="278" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)" marker-start="url(#arrowGreen)"/>
+  </svg>
+  <div class="topo-legend">
+    <div><strong style="color:#7dd3fc">Flux bleu :</strong> Sortie WAN (DNS 53, HTTP/HTTPS 80/443) et administration infrastructure.</div>
+    <div><strong style="color:#6ee7b7">Flux vert :</strong> Attribution DHCP, résolution DNS locale, authentification LDAP, partages SMB et GLPI.</div>
+    <div><strong style="color:#fca5a5">Flux rouge (DROP) :</strong> Isolation pfSense interdisant tout trafic entre SALLETP et le <a href="mise-en-conformite-e6.html">projet 1</a>.</div>
+  </div>
+</div>
+
 <div class="cols"><div class="card"><h3>Incident de migration</h3><p>Le nom de l’interface réseau Debian est passé de <code>ens33</code> à <code>ens18</code>. Correction de la configuration réseau et de l’interface d’écoute du serveur DHCP, puis redémarrage et validation des services.</p></div><div class="card"><h3>Filtrage réseau</h3><p>pfSense autorise les flux Internet nécessaires (DNS depuis le serveur, HTTP et HTTPS) et bloque l’accès aux réseaux protégés. Des tests dans les deux sens confirment l’isolation sur les flux vérifiés.</p></div></div>
 <h3>Recette après migration — 6 décembre 2026</h3>
 <div style="overflow-x:auto"><table><thead><tr><th>Test</th><th>Résultat</th></tr></thead><tbody>
