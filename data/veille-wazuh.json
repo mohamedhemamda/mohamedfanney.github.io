@@ -1,37 +1,45 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-16T08:34:11.936346Z",
+  "generated_at": "2026-12-16T21:04:01.038271Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-16T08:34:11.936346Z",
+      "checked": "2026-12-16T21:04:01.038271Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-16T08:34:11.936346Z",
+      "checked": "2026-12-16T21:04:01.038271Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-16T08:34:11.936346Z",
+      "checked": "2026-12-16T21:04:01.038271Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-16T08:34:11.936346Z",
+      "checked": "2026-12-16T21:04:01.038271Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Wazuh v4.10.6 RC 2",
+      "description": "What's Changed Fix the pre-decoder reading past a syslog line that ends at its [ID ...] tag (4.10) by @MiguelazoDS in #42159 Run the 4.10 API integration tavern suites with a GitHub workflow by @Antoniogm03 in ",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v4.10.6-rc2",
+      "published": "2026-12-16T19:26:02Z",
+      "category": "version"
+    },
     {
       "title": "Wazuh v4.14.12 RC 2",
       "description": "What's Changed Describe the 4.14.12 dependency set in the branch and document how to update it by @ignaciogalle12git in #41857 Add NemesIIS ( CVE-2026-142748 ) detection rules for IIS and ASP.NET (4.14.12 backp",
@@ -823,14 +831,6 @@
       "link": "https://github.com/wazuh/wazuh/security/advisories/GHSA-6hxp-c9x3-qc7p",
       "published": "2026-06-08T07:48:25Z",
       "category": "security"
-    },
-    {
-      "title": "Architecture Wazuh : agents, server, indexer et dashboard",
-      "description": "Architecture officielle décrivant la collecte des événements, leur analyse, leur stockage et leur visualisation.",
-      "source": "Documentation Wazuh",
-      "link": "https://documentation.wazuh.com/current/getting-started/architecture.html",
-      "published": "",
-      "category": "feature"
     }
   ]
 }
