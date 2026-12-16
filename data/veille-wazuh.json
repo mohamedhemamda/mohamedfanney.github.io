@@ -1,37 +1,45 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-15T13:56:23.042640Z",
+  "generated_at": "2026-12-16T08:34:11.936346Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-15T13:56:23.042640Z",
+      "checked": "2026-12-16T08:34:11.936346Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-15T13:56:23.042640Z",
+      "checked": "2026-12-16T08:34:11.936346Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-15T13:56:23.042640Z",
+      "checked": "2026-12-16T08:34:11.936346Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-15T13:56:23.042640Z",
+      "checked": "2026-12-16T08:34:11.936346Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
   ],
   "items": [
+    {
+      "title": "Wazuh v4.14.12 RC 2",
+      "description": "What's Changed Describe the 4.14.12 dependency set in the branch and document how to update it by @ignaciogalle12git in #41857 Add NemesIIS ( CVE-2026-142748 ) detection rules for IIS and ASP.NET (4.14.12 backp",
+      "source": "Wazuh GitHub Releases",
+      "link": "https://github.com/wazuh/wazuh/releases/tag/v4.14.12-rc2",
+      "published": "2026-12-15T16:14:46Z",
+      "category": "security"
+    },
     {
       "title": "v5.0.0",
       "description": "[v5.0.0] Manager Added Issue Comment #37702 Added HTTPS communication between Wazuh agents and the manager: a new HTTPS transport, protocol, and control plane (connection, configuration, statistics, task dispat",
@@ -39,6 +47,14 @@
       "link": "https://github.com/wazuh/wazuh/releases/tag/v5.0.0",
       "published": "2026-12-15T12:52:24Z",
       "category": "version"
+    },
+    {
+      "title": "Introducing Wazuh 5.0.0",
+      "description": "We’re excited to announce Wazuh 5.0.0, a major release of the Wazuh open source XDR and SIEM platform. It introduces new normalization and detection engines that map events to the Wazuh Common Schema and detect",
+      "source": "Blog officiel Wazuh",
+      "link": "https://wazuh.com/blog/introducing-wazuh-5-0-0/",
+      "published": "2026-12-15T12:48:54Z",
+      "category": "feature"
     },
     {
       "title": "Quadratic trailing-whitespace processing in WKT geo_point validation causes denial of service in Wazuh 5.x",
