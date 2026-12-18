@@ -1,32 +1,32 @@
 {
   "topic": "Wazuh SIEM/XDR",
-  "generated_at": "2026-12-18T12:45:49.099480Z",
+  "generated_at": "2026-12-18T21:58:59.818588Z",
   "sources": [
     {
       "name": "Blog officiel Wazuh",
       "url": "https://wazuh.com/feed/",
-      "checked": "2026-12-18T12:45:49.099480Z",
+      "checked": "2026-12-18T21:58:59.818588Z",
       "status": "OK",
       "selected": "Actualités et fonctionnalités"
     },
     {
       "name": "Wazuh GitHub Releases",
       "url": "https://github.com/wazuh/wazuh/releases.atom",
-      "checked": "2026-12-18T12:45:49.099480Z",
+      "checked": "2026-12-18T21:58:59.818588Z",
       "status": "OK",
       "selected": "Versions et correctifs"
     },
     {
       "name": "CERT-FR – avis",
       "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
-      "checked": "2026-12-18T12:45:49.099480Z",
+      "checked": "2026-12-18T21:58:59.818588Z",
       "status": "OK",
       "selected": "Avis liés à Wazuh"
     },
     {
       "name": "Wazuh GitHub Advisories",
       "url": "https://github.com/wazuh/wazuh/security/advisories",
-      "checked": "2026-12-18T12:45:49.099480Z",
+      "checked": "2026-12-18T21:58:59.818588Z",
       "status": "OK",
       "selected": "Vulnérabilités officielles"
     }
